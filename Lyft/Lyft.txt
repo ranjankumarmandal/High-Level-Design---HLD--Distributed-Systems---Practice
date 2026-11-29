@@ -9,6 +9,7 @@ Functional Requirement:
 - Accept an offer, subject to an atomic availability check.
 - Record pickup and completion events, with state-transition checks.
 - Receive matching, driver-location, and ride-status updates.
+- Analytics
 
 Non-Functional Requirement:
 ---------------------------
@@ -27,6 +28,16 @@ Assumptions:
 
 API Design:
 -----------
+POST /riders/estimates
+POST /riders
+GET /rides/{rideId}
+POST /rides/{rideId}/cancel
+POST /drivers/availability
+POST /drivers/location
+POST /offers/{offerId}/accept
+POST /riders/{rideId}/events
+GET /riders/{rideId}/events/stream
+GET /analytics
 
 DB Schema:
 ----------
