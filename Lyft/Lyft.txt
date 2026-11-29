@@ -1,5 +1,14 @@
 Functional Requirement:
 -----------------------
+- Return an estimated fare and pickup time for a route.
+- Request a ride. Accept an idempotency key so retries cannot create duplicate rides.
+- Fetch the authoritative ride state after reconnecting .
+- Cancel an eligible ride.
+- Mark a driver available or unavailable.
+- Report a driver's latest location; the WebSocket connection could carry these updates instead.
+- Accept an offer, subject to an atomic availability check.
+- Record pickup and completion events, with state-transition checks.
+- Receive matching, driver-location, and ride-status updates.
 
 Non-Functional Requirement:
 ---------------------------
