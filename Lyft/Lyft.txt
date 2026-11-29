@@ -49,7 +49,7 @@ DB Schema:
 -- {driver_offers: offer_id, rider_id, status, expired_at, created_at}
 -- ride_events: event_id, ride_id, event_type, created_at}
 
-- Distributed Cache: Redis: for current driver locations and availability.
+- Distributed Cache: Redis: for geospatial store, for current driver locations and availability.
 
 HLD:
 ----
