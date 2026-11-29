@@ -53,3 +53,4 @@ DB Schema:
 
 HLD:
 ----
+For HLD, please check the image inside same folder.
