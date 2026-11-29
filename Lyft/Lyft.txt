@@ -19,6 +19,11 @@ Non-Functional Requirement:
 
 Assumptions:
 ------------
+- Assuming 10M rides per dayand 2M online drivers at peak.
+-- Ride requests average about 10M / 86480 = 116 requests / second. At the 10x rush-hour peak, plan for roughly 1200 requests / seconds.
+-- If every online driver sends a location every 2 seconds, peak ingestion is 1M updates per second. That is the dominant write workload.
+-- At roughly 200 bytes / location update before application and protocol overhead, that is about 200MB / second at peak. We should retain the latest location in a fast location store, not write every update synchronously to the rides database.
+-- Matching might evaluate several nearby drivers per request. Even at 1200 ride requests / second, that is much smaller than location ingestion, but it is latency-sensitive.
 
 API Design:
 -----------
