@@ -41,6 +41,15 @@ GET /analytics
 
 DB Schema:
 ----------
+- RDBMS: PostgreSQL: for durable ride state.
+-- {riders: rider_id, name, created_at}
+-- {drivers: driver_id, name, vehicle_id, status, created_at}
+-- {vehicles: vehicle_id, plate, make, model, capacity}
+-- {rides: rider_id, rider_id, pickup_lat, pickup_lng, destination_lat, destination_lng, status, estimated_fare, final_fare, created_at, updated_at}
+-- {driver_offers: offer_id, rider_id, status, expired_at, created_at}
+-- ride_events: event_id, ride_id, event_type, created_at}
+
+- Distributed Cache: Redis: for current driver locations and availability.
 
 HLD:
 ----
