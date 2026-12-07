@@ -2,7 +2,7 @@ Functional Requirement:
 -----------------------
 - Returns suggestions, their display text, and optionally a score or category. The client calls this after a short typing datasource.
 - Records a submitted search, not every keystroke. These events help update popularity ranking asynchronously.
-- Adds or edits curated suggestions, such as productnames or terms that should be excluded.
+- Adds or edits curated suggestions, such as product names or terms that should be excluded.
 
 Non-Functional Requirement:
 ---------------------------
@@ -20,6 +20,9 @@ Assumptions:
 
 API Design:
 -----------
+GET /v1/suggestions?prefix=iph&locale=en-US&limit=10
+POST /v1search-events
+POST /v1/suggestions (internal use only)
 
 DB Schema:
 ----------
