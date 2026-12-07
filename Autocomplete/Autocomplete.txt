@@ -13,6 +13,10 @@ Non-Functional Requirement:
 
 Assumptions:
 ------------
+- Assuming 10M daily active users, each starting 5 searches per day, with 6 suggestion requests per search after client-side debouncing:
+-- Suggestions requests: 10M * 5 * 6 = 300M / day on average.
+-- At a 10x busy hours peak, plan for about 35K requests / second. I would provision for roughly 50K requests / second to have headroom.
+-- Submitted search events: 10M * 5 = 50M / day, about 580 events / second on average, with peaks around 5.8K / seconds.
 
 API Design:
 -----------
