@@ -26,6 +26,10 @@ POST /v1/suggestions (internal use only)
 
 DB Schema:
 ----------
+- Durable suggestion store: distributed key-value database: DynamoDB or Redis or others : Stores materialized results under a key such as (locale, normalized_prefix)
+- Metadata store: RDBMS: PostGreSQL or others: Table - {suggestions: suggestion_id, locale, display_text, normalized_text, category, status, updated_at)
+- Cache: Redis: A cache entry keyed by (locale, normalized_prefix, index_version) contains the response's suggestion IDs and scores
+- Event log: Kafka or others
 
 HLD:
 ----
