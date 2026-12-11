@@ -38,3 +38,4 @@ DB Schema:
 
 HLD:
 ----
+For HLD, please check the image attached inside same folder.
