@@ -1,5 +1,9 @@
 Functional Requirement:
 ------------------------
+- Submit a prompt, requirements, and optional routing preferences. Returns a response or a streamed response.
+- List models and their available capabilities.
+- Retrieve status and routing metadata for a request. Useful if the client loses its connection.
+- Admin endpoints to configure allowed models, budgets, and routing weights.
 
 Non-Functional Requirement:
 ----------------------------
