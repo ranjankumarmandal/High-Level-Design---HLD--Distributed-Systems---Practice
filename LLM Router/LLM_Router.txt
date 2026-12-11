@@ -1,6 +1,6 @@
 Functional Requirement:
 ------------------------
-- Submit a prompt, requirements, and optional routing preferences. Returns a response or a streamed response.
+- Submit a prompt, requirements, and optional routing preferences. Returns a streamed response.
 - List models and their available capabilities.
 - Retrieve status and routing metadata for a request. Useful if the client loses its connection.
 - Admin endpoints to configure allowed models, budgets, and routing weights.
@@ -22,6 +22,10 @@ Assumptions:
 
 API Design:
 ------------
+POST /v1/responses
+GET /v1/models
+GET /v1/requests/{requestId}
+PUT /v1/routing-policies/{policyId}
 
 DB Schema:
 -----------
