@@ -14,6 +14,11 @@ Non-Functional Requirement:
 
 Assumptions:
 -------------
+- Assuming 1 million requests per day, an average of 2k total tokens per request, and an average request duration of 20 seconds.
+-- Average traffic: 1M / 86400 = 12 requests / second.
+-- At a 10x peak, planing for roughly 120 requests / seconds.
+-- Peak in-flight requests 120 ^ 20 = 2.4k concurrent requests.
+-- Token volume: roughly 2B tokens / day.That makes provider spend a more important scaling concern than database storage.
 
 API Design:
 ------------
