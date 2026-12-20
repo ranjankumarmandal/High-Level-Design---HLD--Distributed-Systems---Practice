@@ -28,6 +28,16 @@ Assumptions:
 
 API Design:
 ------------
+GET /products/{id}
+GET /inventory?productId={id}&locationId={locationId}
+POST /inventory/movements
+POST /inventory/reservations
+GET /forecasts?productId={id}&locationId={locationId}
+GET /reorder-recommendations
+POST /reorder-recommendations/{id}/approve
+GET /anomalies, and POST /anomalies/{id}/review
+GET /purchase-orders/{id}
+GET /analytics
 
 DB Schema:
 -----------
