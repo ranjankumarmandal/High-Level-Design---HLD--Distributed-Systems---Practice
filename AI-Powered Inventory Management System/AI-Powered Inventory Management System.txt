@@ -41,6 +41,23 @@ GET /analytics
 
 DB Schema:
 -----------
+- RDBMS: PostgreSQL:
+-- {products: product_id, sku (PK), name, supplier_id, status}
+-- {locations: location_id, name, region, product_id, location_id}
+-- {inventory_balance: on_hand, reserved, version, updated_at}
+-- {inventory_movements: movement_id, product_id, location_id, quantity, reason, source_id, created_at}
+-- {suppliers: supplier_id, name, lead_time_days, ordering_endpoint}
+-- {reorder_recommendations: recommendation_id, product_id, location_id, suggested_quantity, reason, model_version, status, created_at}
+-- {purchase_orders: purchase_order_id, supplier_id, status, idempotency_key, created_at}
+-- {purchase_order_lines: purchase_order_id, product_id, quantity, unit_price}
+-- {outbox_events: event_id, event_type, aggregate_id, payload, created_at, published_at}
+
+- Object Storage
+- OLAP DB (for analytics):
+-- {daily_demand: date, product_id, location_id, unit_sold, stockout_hours}
+-- {forecast_history: forecast_date, product_id, location_id, predicted_units, model_version, actual_units}
+
+- Distributed Cache: Redis: For managing or storing frequently accessed data with a time to expire limit.
 
 HLD:
 -----
