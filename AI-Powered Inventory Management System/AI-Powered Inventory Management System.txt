@@ -1,6 +1,15 @@
 Functional Requirement:
 ------------------------
-
+- Product and supplier details.
+- Current on-hand, reserved, and available quantities.
+- Receive stock, record a sale or return, or make an adjustment. Require an idempotency key.
+- Reserve an available stock for an order.
+- Forecast demand and model version.
+- Get proposed quantities, reasons, and confidence.
+- Approve a proposed purchase.
+- Investigate suspicious changes.
+- Get order and supplier acknowledgement status.
+- Analytics
 
 Non Functional Requirement:
 ----------------------------
