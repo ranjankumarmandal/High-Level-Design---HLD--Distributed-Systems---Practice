@@ -23,7 +23,7 @@ Assumptions:
 - Assuming 1M products, 1K stores or locations, and 10M active product-location pairs, not every product is stocked everywhere.
 -- Writes: 30M sales related movements + 10M other inventory movements daily, gives 40M / day, or roughly 463 writes / second on average. At peak: 10x of average, 4.6K writes / second.
 -- Forecasting: One forecast per active product location pair daily means 10M forecasts. Completing them in 2 hours requires about 1400 forecasts / second. With 100 workers, that is about 14 forecasts / second per worker; workers can scale independently.
--- Reorders: If 1% of active active pairs need a reorder daily, that is roughly 100K recommendations / day. Supplier API traffic will be much smaller than inventory traffic, but may arrive in a batch after forecasting.
+-- Reorders: If 1% of active pairs need a reorder daily, that is roughly 100K recommendations / day. Supplier API traffic will be much smaller than inventory traffic, but may arrive in a batch after forecasting.
 -- Storage: At an illustrative 0.5 KB per movement, raw movement is about 20 GB / day, or 7.3 TB / year, before indexes, replicas, and analytical copies.
 
 API Design:
@@ -61,3 +61,4 @@ DB Schema:
 
 HLD:
 -----
+For HLD, please check image inside same folder.
